@@ -1,0 +1,34 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "cf44f1c9-a6a8-4aae-bb41-149eb4c61f11",
+        "clusterUri": "https://trd-tewym9mzbqkke6b02p.z5.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "bf74586d-d617-4035-be8c-fde563fbccf6",
+        "databaseItemName": "eh_bicycle_data"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "54a4cf5b-ba8c-413a-9398-e0cc6cabc6cc",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nYOUR_TABLE_HERE\n| take 100\n\n// See how many records are in the table.\nYOUR_TABLE_HERE\n| count\n\n// This query returns the number of ingestions per hour in the given table.\nYOUR_TABLE_HERE\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\n",
+        "title": "Tab",
+        "dataSourceId": "cf44f1c9-a6a8-4aae-bb41-149eb4c61f11"
+      },
+      {
+        "id": "ddeaab43-f00d-44db-847c-cb90570d54d6",
+        "content": "// See the most recent data - records ingested in the last 24 hours.\nbikes\n| where ingestion_time() between (now(-1m) .. now())\n\n\nbikes \n| project Street, No_Bikes\n| take 10\n\nbikes\n| project  Street, [\"Number of Empty Docks\"] = No_Empty_Docks\n| where  ingestion_time() between (ago(5m) .. now())\n\n// Summarize data by using KQL\nbikes\n| summarize  [\"Number of Empty bikes\"] = sum(No_Empty_Docks)\n\n// Number of bikes by neighbourhood to determine the amount of available bikes in each neighbourhood:\nbikes\n| summarize [\"Number of Bikes\"] = sum(No_Bikes) by Neighbourhood \n| project  Neighbourhood, ['Number of Bikes']\n\n\n// Modify the query as shown here to use the case function along with the isempty and isnull functions to group all trips for which the neighbourhood is unknown into a Unidentified category for follow-up.\nbikes\n| summarize [\"Number of Bikes\"] = sum(No_Bikes) by Neighbourhood \n| project Neighbourhood = case(isempty(Neighbourhood) or isnull(Neighbourhood), \"Unidentified\", Neighbourhood), ['Number of Bikes']\n| sort by  Neighbourhood   asc ",
+        "title": "",
+        "dataSourceId": "cf44f1c9-a6a8-4aae-bb41-149eb4c61f11"
+      },
+      {
+        "id": "f34ad7ad-4750-49ea-b9d1-3a99050c9c49",
+        "content": "// KQL query to retrieve the total number of bikes per street within each 5 second window:\n\n['bikes-by-street']\n| summarize TotalBikes = sum(tolong(SUM_No_Bikes)) by Window_End_Time, Street\n| sort by Window_End_Time desc, Street asc \n\n\n",
+        "title": "",
+        "dataSourceId": "cf44f1c9-a6a8-4aae-bb41-149eb4c61f11"
+      }
+    ]
+  }
+}

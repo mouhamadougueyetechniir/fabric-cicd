@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Environment",
+    "displayName": "env_spark_custom",
+    "description": "Environment"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "440d764f-259b-95ea-41b6-d2a88b4b7a2e"
+  }
+}

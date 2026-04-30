@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "eh_bicycle_data",
+    "description": "eh_bicycle_data"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "63fbccf6-fde5-be8c-4035-d617bf74586d"
+  }
+}
