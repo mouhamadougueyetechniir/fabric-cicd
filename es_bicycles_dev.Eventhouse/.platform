@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "es_bicycles_dev"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "04d2ccea-d892-a29f-48d4-1b786fe9676c"
+  }
+}

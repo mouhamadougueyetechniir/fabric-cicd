@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "c7f2ec93-f75b-48df-99c6-29137ae74721",
+        "clusterUri": "",
+        "type": "Fabric",
+        "databaseItemId": "63fbccf6-fde5-be8c-4035-d617bf74586d",
+        "databaseItemName": "eh_bicycle_data"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "fc7c9f3a-a902-4b6a-b429-a0a448fcd34e",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n\n// This query returns the number of ingestions per hour in the given table.\nYOUR_TABLE_HERE\n| summarize IngestionCount = count() by bin(ingestion_time(), 1h)\n\n",
+        "title": "Tab",
+        "dataSourceId": "c7f2ec93-f75b-48df-99c6-29137ae74721"
+      }
+    ]
+  }
+}

@@ -11,6 +11,29 @@
   ],
   "destinations": [
     {
+      "id": "207a9626-8967-445e-b650-95f443fc0cef",
+      "name": "Lakehouse",
+      "type": "Lakehouse",
+      "properties": {
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "d49ef863-8004-a577-4904-43904686d416",
+        "schema": "",
+        "deltaTable": "derived_stream_bicycle_groupby_neighbour",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "DerivedStream"
+        }
+      ],
+      "inputSchemas": []
+    },
+    {
       "id": "2a909efc-0847-47e2-8890-8b912bf3c94f",
       "name": "bikes-table",
       "type": "Eventhouse",
@@ -156,6 +179,24 @@
       "inputNodes": [
         {
           "name": "Bicycles"
+        }
+      ]
+    },
+    {
+      "id": "651e8857-6952-4ea4-8b93-942d39e2f3db",
+      "name": "DerivedStream",
+      "type": "DerivedStream",
+      "properties": {
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "sql_groupby_neighbourhood"
         }
       ]
     }

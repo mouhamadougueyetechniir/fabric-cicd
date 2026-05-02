@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "es_bicycles_dev",
+    "description": "es_bicycles_dev"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed25da16-1547-9901-4027-5ef63da65121"
+  }
+}
